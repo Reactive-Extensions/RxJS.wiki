@@ -1,1 +1,2 @@
-Welcome to the RxJS wiki!
+# The Reactive Extensions...
+_## ...is a library to compose asynchronous and event-based programs using observable collections and LINQ-style query operators._
