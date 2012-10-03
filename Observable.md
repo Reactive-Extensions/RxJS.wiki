@@ -23,6 +23,10 @@ Observable methods:
 - [ifThen](#ifThen)
 - [merge](#merge1)
 - [never](#never)
+- [onErrorResumeNext](#onErrorResumeNext1)
+- [range](#range)
+- [repeat](#repeat1)
+- [returnValue](#returnValue)
 - [switchCase](#switchCase)
 - [whileDo](#whileDo)
 
@@ -71,6 +75,24 @@ Observable instance methods:
 - [min](#min)
 - [minBy](#minBy)
 - [multicast](#multicast)
+- [observeOn](#observeOn)
+- [onErrorResumeNext](#onErrorResumeNext2)
+- [publish](#publish)
+- [publishLast](#publishLast)
+- [publishValue](#publishValue)
+- [refCount](#refCount)
+- [repeat](#repeat2)
+- [replay](#replay)
+- [retry](#retry)
+- [sample](#sample)
+- [scan](#scan)
+- [select](#select)
+- [selectMany](#selectMany)
+- [single](#single)
+- [singleOrDefault](#singleOrDefault)
+- [skip](#single)
+- [skipLast](#singleOrDefault)
+- [skipUntil](#skipUntil)
 
 ## <a id="aggregate"></a>aggregate ##
 
@@ -78,12 +100,14 @@ Applies an accumulator function over an observable sequence, returning the resul
 
 For aggregation behavior with incremental intermediate results, see scan method.
 
-    aggregate: ([seed], accumulator) -> Observable
+```js
+aggregate: ([seed], accumulator) -> Observable
+```
 
 ### Parameters ###
 
 *  seed
-   > _Optional_ **Object** - The initial accumulator value.
+> _Optional_ **Object** - The initial accumulator value.
 
 * accumulator
 > _Required_ **Function** - An accumulator function to be invoked on each element.
@@ -95,13 +119,14 @@ An observable sequence containing a single element with the final accumulator va
 ### Example ###
 
 The following example illustrates the aggregate function called without a seed.
-
-    /* Without seed */
-    var obs = Rx.Observable
-        .range(0, 10)
-		.aggregate( function (acc, x) { 
-        	return acc + x;
-    	});
+```js
+/* Without seed */
+var obs = Rx.Observable
+    .range(0, 10)
+    .aggregate( function (acc, x) { 
+        return acc + x;
+});
+```
 
 The following example provides a seed of 10 as the initial accumulate.
 
@@ -135,8 +160,8 @@ Determines whether all elements of an observable sequence satisfy a condition.
 
 ### Parameters ###
 
-predicate
-: _Required_ **Function** - A function to test each element for a condition.
+* predicate
+> _Required_ **Function** - A function to test each element for a condition.
 
 ### Return Value ###
 
