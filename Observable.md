@@ -6,7 +6,10 @@ The Observer and Objects interfaces provide a generalized mechanism for push-bas
 
 ## Methods ##
 
+The Observable object has the following methods:
+
 - [aggregate](#aggregate)
+- [all](#all)
 
 ## <a id="aggregate"></a>aggregate ##
 
@@ -48,7 +51,16 @@ The following example provides a seed of 10 as the initial accumulate.
         	return acc + x;
     	});
 
+### Dependencies ###
 
+Browser:
 
+- rx.js
+- rx.aggregates.js
 
+Node.js:
+
+- rx module
+
+## <a id="all"></a>all ##
 
