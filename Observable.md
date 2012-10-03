@@ -82,11 +82,11 @@ For aggregation behavior with incremental intermediate results, see scan method.
 
 ### Parameters ###
 
-seed
-: _Optional_ **Object** - The initial accumulator value.
+*  seed
+   > _Optional_ **Object** - The initial accumulator value.
 
-accumulator
-: _Required_ **Function** - An accumulator function to be invoked on each element.
+* accumulator
+> _Required_ **Function** - An accumulator function to be invoked on each element.
 
 ### Return value ###
 
@@ -136,7 +136,7 @@ Determines whether all elements of an observable sequence satisfy a condition.
 ### Parameters ###
 
 predicate
-> _Required_ **Function** - A function to test each element for a condition.
+: _Required_ **Function** - A function to test each element for a condition.
 
 ### Return Value ###
 
