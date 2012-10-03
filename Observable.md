@@ -58,9 +58,13 @@ Browser:
 - rx.js
 - rx.aggregates.js
 
-Node.js:
+NPM:
 
 - rx module
+
+NuGet:
+
+- RxJS-Aggregates
 
 ## <a id="all"></a>all ##
 
