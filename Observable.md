@@ -14,7 +14,6 @@ Observable methods:
 - [create](#create)
 - [createWithDisposable](#createWithDisposable)
 - [defer](#defer)
-- [doWhile](#doWhile)
 - [forIn](#forIn)
 - [forkJoin](#forkJoin1)
 - [fromArray](#fromArray)
@@ -59,6 +58,7 @@ Observable instance methods:
 - [distinct](#distinct)
 - [distinctUntilChanged](#distinctUntilChanged)
 - [doAction](#doAction)
+- [doWhile](#doWhile)
 - [elementAt](#elementAt)
 - [elementAtOrDefault](#elementAtOrDefault)
 - [empty](#empty)
@@ -236,7 +236,34 @@ NuGet:
 - RxJS-Main
 
 ## <a id="defer"></a>defer
-## <a id="doWhile"></a>doWhile
+
+Returns an observable sequence that invokes the specified factory function whenever a new observer subscribes.
+
+	Rx.Observable.defer(observableFactory)
+
+### Parameters ###
+
+* observableFactory
+> _Required_ **Function** - Observable factory function to invoke for each observer that subscribes to the resulting sequence.
+
+### Return Value ###
+
+An observable sequence whose observers trigger an invocation of the given observable factory function.
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="forIn"></a>forIn
 ## <a id="forkJoin1"></a>forkJoin1
 ## <a id="fromArray"></a>fromArray
@@ -514,6 +541,42 @@ NuGet:
 ## <a id="distinct"></a>distinct
 ## <a id="whildistinctUntilChangedeDo"></a>distinctUntilChanged
 ## <a id="doAction"></a>doAction
+
+## <a id="doWhile"></a>doWhile
+
+Repeats the given Observable as long as the specified condition holds, where the condition is evaluated after each repeated Observable completed.
+
+	obs.doWhile(condition)
+
+### Parameters ###
+
+* condition
+> _Required_ **Function** - Condition that will be evaluated upon the completion of an iteration through the <paramref name="source"/>, to determine whether repetition of the source is required.
+
+### Return Value ###
+
+The observable sequence obtained by concatenating the observable sequence as long as the condition holds.
+
+### Example ###
+
+### Return Value ###
+
+An observable sequence whose observers trigger an invocation of the given observable factory function.
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="elementAt"></a>elementAt
 ## <a id="elementAtOrDefault"></a>elementAtOrDefault
 ## <a id="empty"></a>empty
