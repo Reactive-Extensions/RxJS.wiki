@@ -288,6 +288,7 @@ var obs = Rx.Observable
     .aggregate(10, function (acc, x) { 
         return acc + x;
     });
+```
 
 ### Dependencies ###
 
