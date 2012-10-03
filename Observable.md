@@ -185,6 +185,36 @@ NuGet:
 - RxJS-Main
 
 ## <a id="createWithDisposable"></a>createWithDisposable
+
+Creates an observable sequence from a specified Subscribe method implementation.
+
+	Rx.Observable.createWithDisposable(subscribe)
+
+### Parameters ###
+
+* subscribe
+> _Required_ *Function* - Implementation of the resulting observable sequence's subscribe method.
+
+### Return Value ###
+
+The observable sequence with the specified implementation for the subscribe method.
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="defer"></a>defer
 ## <a id="doWhile"></a>doWhile
 ## <a id="forIn"></a>forIn
