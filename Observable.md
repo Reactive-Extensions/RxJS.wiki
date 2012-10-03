@@ -8,6 +8,7 @@ The Observer and Objects interfaces provide a generalized mechanism for push-bas
 
 Observable methods:
 
+- [amb](#amb1)
 - [catchException](#catchException1)
 - [concat](#concat1)
 - [create](#create)
@@ -21,23 +22,29 @@ Observable methods:
 - [generateWithAbsoluteTime](#generateWithAbsoluteTime)
 - [generateWithRelativeTime](#generateWithRelativeTime)
 - [ifThen](#ifThen)
+- [interval](#interval)
 - [merge](#merge1)
 - [never](#never)
 - [onErrorResumeNext](#onErrorResumeNext1)
 - [range](#range)
 - [repeat](#repeat1)
 - [returnValue](#returnValue)
+- [start](#start)
 - [switchCase](#switchCase)
+- [timer](#timer)
+- [toAsync](#toAsync)
+- [when](#when)
 - [whileDo](#whileDo)
 
 Observable instance methods:
 
 - [aggregate](#aggregate)
 - [all](#all)
-- [amb](#amb)
+- [amb](#amb2)
 - [and](#and)
 - [asObservable](#asObservable)
 - [average](#average)
+- [buffer](#buffer)
 - [bufferWithCount](#bufferWithCount)
 - [bufferWithTime](#bufferWithTime)
 - [bufferWithTimeOrCount](#bufferWithTimeOrCount)
@@ -64,7 +71,6 @@ Observable instance methods:
 - [groupByUntil](#groupByUntil)
 - [groupJoin](#groupJoin)
 - [ignoreElements](#ignoreElements)
-- [interval](#interval)
 - [join](#join)
 - [last](#first)
 - [lastOrDefault](#lastOrDefault)
@@ -93,6 +99,152 @@ Observable instance methods:
 - [skip](#single)
 - [skipLast](#singleOrDefault)
 - [skipUntil](#skipUntil)
+- [skipWhile](#skipWhile)
+- [startWith](#startWith)
+- [subscribe](#subscribe)
+- [subscribeOn](#subscribeOn)
+- [sum](#sum)
+- [switchLatest](#switchLatest)
+- [take](#take)
+- [takeLast](#takeLast)
+- [takeUntil](#takeUntil)
+- [takeWhile](#takeWhile)
+- [throwException](#throwException)
+- [timeInterval](#timeInterval)
+- [timeout](#timeout)
+- [toArray](#toArray)
+- [using](#using)
+- [where](#where)
+- [window](#window)
+- [windowWithCount](#windowWithCount)
+- [windowWithTime](#windowWithTime)
+- [windowWithTimeOrCount](#windowWithTimeOrCount)
+- [zip](#zip)
+
+## _Observable Methods_ ##
+
+## <a id="amb1"></a>amb
+
+Propagates the observable sequence that reacts first.
+
+	amb: (second) -> Observable
+
+### Parameters ###
+
+* second
+> _Required_ **Observable** - Second observable sequence.
+
+### Return Value ###
+
+An observable sequence that surfaces either of the given sequences, whichever reacted first.
+
+### Example ###
+
+The following example illustrates the amb method which selects the obs2 as the sequence which will react first.
+
+```js
+var obs1 = Rx.Observable.timer(500);
+var obs2 = Rx.Observable.timer(300);
+var obs3 = obs1.amb(obs2);
+```
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
+## <a id="catchException1"></a>catchException
+
+Continues an observable sequence that is terminated by an exception with the next observable sequence or handler which returns an observable sequence.
+
+	catchException: (handler) -> Observable
+	catchException: (second) -> Observable
+
+### Parameters ###
+
+* handler
+> _Required_ *Function* - Exception handler function that returns an observable sequence given the error that occurred in the first sequence
+
+* second
+> _Required_ *Observable* - A second observable sequence used to produce results when an error occurred in the first sequence.
+
+### Return Value ###
+
+An observable sequence containing the first sequence's elements, followed by the elements of the handler sequence in case an exception occurred.
+
+### Example ###
+
+The following example illustrates the catchException method with a handler function.
+
+```js
+var error = new Error('Exception');
+var obs1 = Rx.Observable.throwException(error);
+var obs2 = obs1
+	.catchException( function (e) {
+		return Rx.Observable.returnValue('Error: ' + e);
+	});
+```
+
+The next example illustrates the catchException method with a second observable.
+
+```js
+var error = new Error('Exception');
+var obs1 = Rx.Observable.throwException(error);
+var obs2 = Rx.Observable.returnValue(42);
+
+var obs3 = obs1.catchException(obs2);
+```
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
+
+## <a id="concat1"></a>concat
+## <a id="create"></a>create
+## <a id="createWithDisposable"></a>createWithDisposable
+## <a id="defer"></a>defer
+## <a id="doWhile"></a>doWhile
+## <a id="forIn"></a>forIn
+## <a id="forkJoin1"></a>forkJoin1
+## <a id="fromArray"></a>fromArray
+## <a id="generate"></a>generate
+## <a id="generateWithAbsoluteTime"></a>generateWithAbsoluteTime
+## <a id="generateWithRelativeTime"></a>generateWithRelativeTime
+## <a id="ifThen"></a>ifThen
+## <a id="interval"></a>interval
+## <a id="merge1"></a>merge
+## <a id="never"></a>never
+## <a id="onErrorResumeNext1"></a>onErrorResumeNext
+## <a id="range"></a>range
+## <a id="repeat1"></a>repeat
+## <a id="returnValue"></a>returnValue
+## <a id="start"></a>start
+## <a id="switchCase"></a>switchCase
+## <a id="timer"></a>timer
+## <a id="toAsync"></a>toAsync
+## <a id="when"></a>when
+## <a id="whileDo"></a>whileDo
+
+## _Observable Instance Methods_ ##
 
 ## <a id="aggregate"></a>aggregate ##
 
@@ -125,17 +277,17 @@ var obs = Rx.Observable
     .range(0, 10)
     .aggregate( function (acc, x) { 
         return acc + x;
-});
+    });
 ```
 
 The following example provides a seed of 10 as the initial accumulate.
-
-    /* With seed */
-    var obs = Rx.Observable
-        .range(0, 10)
-		.aggregate(10, function (acc, x) { 
-        	return acc + x;
-    	});
+```js
+/* With seed */
+var obs = Rx.Observable
+    .range(0, 10)
+    .aggregate(10, function (acc, x) { 
+        return acc + x;
+    });
 
 ### Dependencies ###
 
@@ -171,11 +323,13 @@ An observable sequence containing a single element determining whether all eleme
 
 The following example tests whether all items are greater than 3.
 
-    var observable = Rx.Observable
-		.fromArray([4, 6, 8])
-		.all( function (x) {
-			return x > 3;
-		});
+```js
+var observable = Rx.Observable
+	.fromArray([4, 6, 8])
+	.all( function (x) {
+		return x > 3;
+	});
+```
 
 ### Dependencies ###
 
@@ -192,3 +346,82 @@ NuGet:
 
 - RxJS-Aggregates
 
+## <a id="amb2"></a>amb
+## <a id="and"></a>and
+## <a id="asObservable"></a>asObservable
+## <a id="average"></a>average
+## <a id="buffer"></a>buffer
+## <a id="bufferWithCount"></a>bufferWithCount
+## <a id="bufferWithTimeOrCount"></a>bufferWithTimeOrCount
+## <a id="catchException2"></a>catchException
+## <a id="combineLatest"></a>combineLatest
+## <a id="concat2"></a>concat
+## <a id="contains"></a>contains
+## <a id="count"></a>count
+## <a id="defaultIfEmpty"></a>defaultIfEmpty
+## <a id="delay"></a>delay
+## <a id="dematerialize"></a>dematerialize
+## <a id="distinct"></a>distinct
+## <a id="whildistinctUntilChangedeDo"></a>distinctUntilChanged
+## <a id="doAction"></a>doAction
+## <a id="elementAt"></a>elementAt
+## <a id="elementAtOrDefault"></a>elementAtOrDefault
+## <a id="empty"></a>empty
+## <a id="expand"></a>expand
+## <a id="finallyAction"></a>finallyAction
+## <a id="first"></a>first
+## <a id="firstOrDefault"></a>firstOrDefault
+## <a id="forkJoin2"></a>forkJoin
+## <a id="groupBy"></a>groupBy
+## <a id="groupByUntil"></a>groupByUntil
+## <a id="groupJoin"></a>groupJoin
+## <a id="ignoreElements"></a>ignoreElements
+## <a id="join"></a>join
+## <a id="last"></a>last
+## <a id="lastOrDefault"></a>lastOrDefault
+## <a id="max"></a>max
+## <a id="maxBy"></a>maxBy
+## <a id="merge2"></a>merge
+## <a id="mergeObservable"></a>mergeObservable
+## <a id="min"></a>min
+## <a id="minBy"></a>minBy
+## <a id="multicast"></a>multicast
+## <a id="observeOn"></a>observeOn
+## <a id="onErrorResumeNext2"></a>onErrorResumeNext
+## <a id="publish"></a>publish
+## <a id="publishLast"></a>publishLast
+## <a id="publishValue"></a>publishValue
+## <a id="refCount"></a>refCount
+## <a id="repeat2"></a>repeat
+## <a id="replay"></a>replay
+## <a id="retry"></a>retry
+## <a id="sample"></a>sample
+## <a id="scan"></a>scan
+## <a id="select"></a>select
+## <a id="selectMany"></a>selectMany
+## <a id="single"></a>single
+## <a id="singleOrDefault"></a>singleOrDefault
+## <a id="single"></a>single
+## <a id="singleOrDefault"></a>singleOrDefault
+## <a id="skipUntil"></a>skipUntil
+## <a id="skipWhile"></a>skipWhile
+## <a id="startWith"></a>startWith
+## <a id="subscribe"></a>subscribe
+## <a id="subscribeOn"></a>subscribeOn
+## <a id="sum"></a>sum
+## <a id="switchLatest"></a>switchLatest
+## <a id="take"></a>take
+## <a id="takeLast"></a>takeLast
+## <a id="takeUntil"></a>takeUntil
+## <a id="takeWhile"></a>takeWhile
+## <a id="throwException"></a>throwException
+## <a id="timeInterval"></a>timeInterval
+## <a id="timeout"></a>timeout
+## <a id="toArray"></a>toArray
+## <a id="using"></a>using
+## <a id="where"></a>where
+## <a id="window"></a>window
+## <a id="windowWithCount"></a>windowWithCount
+## <a id="windowWithTime"></a>windowWithTime
+## <a id="windowWithTimeOrCount"></a>windowWithTimeOrCount
+## <a id="zip"></a>zip
