@@ -273,7 +273,7 @@ NuGet:
 
 Determines whether all elements of an observable sequence satisfy a condition.
 
-    all: (predicate) -> Observable
+    obs.all(predicate)
 
 ### Parameters ###
 
