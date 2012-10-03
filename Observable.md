@@ -125,82 +125,49 @@ Observable instance methods:
 
 ## <a id="amb1"></a>amb
 
-Propagates the observable sequence that reacts first.
-
-	amb: (second) -> Observable
-
-### Parameters ###
-
-* second
-> _Required_ **Observable** - Second observable sequence.
-
-### Return Value ###
-
-An observable sequence that surfaces either of the given sequences, whichever reacted first.
-
-### Example ###
-
-The following example illustrates the amb method which selects the obs2 as the sequence which will react first.
-
-```js
-var obs1 = Rx.Observable.timer(500);
-var obs2 = Rx.Observable.timer(300);
-var obs3 = obs1.amb(obs2);
-```
-### Dependencies ###
-
-Files:
-
-- rx.js
-
-NPM:
-
-- rx module
-
-NuGet:
-
-- RxJS-Main
-
 ## <a id="catchException1"></a>catchException
 
-Continues an observable sequence that is terminated by an exception with the next observable sequence or handler which returns an observable sequence.
+## <a id="concat1"></a>concat
 
-	catchException: (handler) -> Observable
-	catchException: (second) -> Observable
+## <a id="create"></a>create
+
+Creates an observable sequence from a specified subscribe method implementation.
+
+	Rx.Observable.create(subscribe)
 
 ### Parameters ###
 
-* handler
-> _Required_ *Function* - Exception handler function that returns an observable sequence given the error that occurred in the first sequence
-
-* second
-> _Required_ *Observable* - A second observable sequence used to produce results when an error occurred in the first sequence.
-
-### Return Value ###
-
-An observable sequence containing the first sequence's elements, followed by the elements of the handler sequence in case an exception occurred.
+* subscribe
+> _Required_ *Function* - Implementation of the resulting observable sequence's subscribe method, returning a function that will be wrapped in an Disposable.
 
 ### Example ###
 
-The following example illustrates the catchException method with a handler function.
+The following example illustrates wrapping an event by using the create method.
 
 ```js
-var error = new Error('Exception');
-var obs1 = Rx.Observable.throwException(error);
-var obs2 = obs1
-	.catchException( function (e) {
-		return Rx.Observable.returnValue('Error: ' + e);
+
+function fromEvent (element, eventName) {
+	return Rx.Observable.create( function (observer) {
+	
+		// Create handler function to handle onNext calls
+		function handler (e) {
+			observer.onNext(e);
+		}
+
+		element.addEventListener(eventName, handler, false);
+
+		// The disposable function removes the handler
+		return function () {
+			element.removeEventListener(eventName, handler, false);
+		};
 	});
-```
+}
 
-The next example illustrates the catchException method with a second observable.
+fromEvent(document, 'mousemove')
+	.subscribe(function (e) {
+		/* Handle mouse movements */
+	});
 
-```js
-var error = new Error('Exception');
-var obs1 = Rx.Observable.throwException(error);
-var obs2 = Rx.Observable.returnValue(42);
-
-var obs3 = obs1.catchException(obs2);
 ```
 
 ### Dependencies ###
@@ -217,9 +184,6 @@ NuGet:
 
 - RxJS-Main
 
-
-## <a id="concat1"></a>concat
-## <a id="create"></a>create
 ## <a id="createWithDisposable"></a>createWithDisposable
 ## <a id="defer"></a>defer
 ## <a id="doWhile"></a>doWhile
@@ -253,7 +217,7 @@ Applies an accumulator function over an observable sequence, returning the resul
 For aggregation behavior with incremental intermediate results, see scan method.
 
 ```js
-aggregate: ([seed], accumulator) -> Observable
+obs.aggregate([seed], accumulator)
 ```
 
 ### Parameters ###
@@ -348,6 +312,43 @@ NuGet:
 - RxJS-Aggregates
 
 ## <a id="amb2"></a>amb
+
+Propagates the observable sequence that reacts first.
+
+	obs.amb(second)
+
+### Parameters ###
+
+* second
+> _Required_ **Observable** - Second observable sequence.
+
+### Return Value ###
+
+An observable sequence that surfaces either of the given sequences, whichever reacted first.
+
+### Example ###
+
+The following example illustrates the amb method which selects the obs2 as the sequence which will react first.
+
+```js
+var obs1 = Rx.Observable.timer(500);
+var obs2 = Rx.Observable.timer(300);
+var obs3 = obs1.amb(obs2);
+```
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="and"></a>and
 ## <a id="asObservable"></a>asObservable
 ## <a id="average"></a>average
@@ -355,8 +356,106 @@ NuGet:
 ## <a id="bufferWithCount"></a>bufferWithCount
 ## <a id="bufferWithTimeOrCount"></a>bufferWithTimeOrCount
 ## <a id="catchException2"></a>catchException
+
+Continues an observable sequence that is terminated by an exception with the next observable sequence or handler which returns an observable sequence.
+
+	obs.catchException(handler)
+	obs.catchException(second)
+
+### Parameters ###
+
+* handler
+> _Required_ *Function* - Exception handler function that returns an observable sequence given the error that occurred in the first sequence
+
+* second
+> _Required_ *Observable* - A second observable sequence used to produce results when an error occurred in the first sequence.
+
+### Return Value ###
+
+An observable sequence containing the first sequence's elements, followed by the elements of the handler sequence in case an exception occurred.
+
+### Example ###
+
+The following example illustrates the catchException method with a handler function.
+
+```js
+var error = new Error('Exception');
+var obs1 = Rx.Observable.throwException(error);
+var obs2 = obs1
+	.catchException( function (e) {
+		return Rx.Observable.returnValue('Error: ' + e);
+	});
+```
+
+The next example illustrates the catchException method with a second observable.
+
+```js
+var error = new Error('Exception');
+var obs1 = Rx.Observable.throwException(error);
+var obs2 = Rx.Observable.returnValue(42);
+
+var obs3 = obs1.catchException(obs2);
+```
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="combineLatest"></a>combineLatest
 ## <a id="concat2"></a>concat
+
+Concatenates the second observable sequence to the first observable sequence upon successful termination of the first.
+
+	obs.concat(second)
+
+### Parameters ###
+
+* second
+> _Required_ *Observable* - Second observable sequence.
+
+### Return Value ###
+
+An observable sequence that contains the elements of the first sequence, followed by those of the second the sequence.
+
+### Example ###
+
+The following example illustrates using the concat method to concatenate the second observable to the first.
+
+```js
+var obs1 = Rx.Observable.returnValue(1);
+var obs2 = Rx.Observable.returnValue(2);
+
+var obs3 = obs1.concat(obs2);
+
+obs3.subscribe( function (x) {
+	console.log(x);
+});
+```
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="contains"></a>contains
 ## <a id="count"></a>count
 ## <a id="defaultIfEmpty"></a>defaultIfEmpty
