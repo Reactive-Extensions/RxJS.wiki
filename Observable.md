@@ -138,7 +138,7 @@ Creates an observable sequence from a specified subscribe method implementation.
 ### Parameters ###
 
 * subscribe
-> _Required_ *Function* - Implementation of the resulting observable sequence's subscribe method, returning a function that will be wrapped in an Disposable.
+> _Required_ **Function** - Implementation of the resulting observable sequence's subscribe method, returning a function that will be wrapped in an Disposable.
 
 ### Example ###
 
@@ -193,13 +193,33 @@ Creates an observable sequence from a specified Subscribe method implementation.
 ### Parameters ###
 
 * subscribe
-> _Required_ *Function* - Implementation of the resulting observable sequence's subscribe method.
+> _Required_ **Function** - Implementation of the resulting observable sequence's subscribe method.
 
 ### Return Value ###
 
 The observable sequence with the specified implementation for the subscribe method.
 
 ### Example ###
+
+The following example illustrates the createWithDisposable method by creating another observable sequence from an interval of every 500 milliseconds.  After five iterations of yielding a value by observer.onNext, the sequence is ended by calling observer.onCompleted().
+
+```js
+
+var obs1 = Rx.Observable.interval(500 /* ms */);
+
+var obs2 = Rx.Observable.createWithDisposable( function (observer) {
+
+	var count = 0;
+
+	return obs1.subscribe( function (i) {
+		observer.onNext(count);
+
+		if (++count === 5) {
+			observer.onCompleted();
+		}
+	});
+});
+```
 
 ### Dependencies ###
 
