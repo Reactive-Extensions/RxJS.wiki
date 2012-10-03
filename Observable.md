@@ -6,9 +6,9 @@ The Observer and Objects interfaces provide a generalized mechanism for push-bas
 
 ## Methods ##
 
-- aggregate
+- [aggregate](#aggregate)
 
-## aggregate ##
+## <a id="aggregate"></a>aggregate ##
 
 Applies an accumulator function over an observable sequence, returning the result of the aggregation as a single element in the result sequence. The specified seed value is used as the initial accumulator value.  
 
@@ -33,7 +33,8 @@ An observable sequence containing a single element with the final accumulator va
 The following example illustrates the aggregate function called without a seed.
 
     /* Without seed */
-    var obs = Rx.Observable.range(0, 10)
+    var obs = Rx.Observable
+        .range(0, 10)
 		.aggregate( function (acc, x) { 
         	return acc + x;
     	});
@@ -41,7 +42,8 @@ The following example illustrates the aggregate function called without a seed.
 The following example provides a seed of 10 as the initial accumulate.
 
     /* With seed */
-    var obs = Rx.Observable.range(0, 10)
+    var obs = Rx.Observable
+        .range(0, 10)
 		.aggregate(10, function (acc, x) { 
         	return acc + x;
     	});
