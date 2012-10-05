@@ -41,6 +41,7 @@ Observable instance methods:
 - [all](#all)
 - [amb](#amb2)
 - [and](#and)
+- [any](#any)
 - [asObservable](#asObservable)
 - [average](#average)
 - [buffer](#buffer)
@@ -71,6 +72,7 @@ Observable instance methods:
 - [groupByUntil](#groupByUntil)
 - [groupJoin](#groupJoin)
 - [ignoreElements](#ignoreElements)
+- [isEmpty](#isEmpty)
 - [join](#join)
 - [last](#first)
 - [lastOrDefault](#lastOrDefault)
@@ -107,6 +109,7 @@ Observable instance methods:
 - [switchLatest](#switchLatest)
 - [take](#take)
 - [takeLast](#takeLast)
+- [takeLastBuffer](#takeLastBuffer)
 - [takeUntil](#takeUntil)
 - [takeWhile](#takeWhile)
 - [throwException](#throwException)
@@ -125,15 +128,85 @@ Observable instance methods:
 
 ## <a id="amb1"></a>amb
 
+### Syntax ###
+
+### Parameters ###
+
+### Return Value ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="catchException1"></a>catchException
 
+### Syntax ###
+
+### Parameters ###
+
+### Return Value ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="concat1"></a>concat
+
+### Syntax ###
+
+### Parameters ###
+
+### Return Value ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
 
 ## <a id="create"></a>create
 
 Creates an observable sequence from a specified subscribe method implementation.
 
-	Rx.Observable.create(subscribe)
+### Syntax
+
+```js
+Rx.Observable.create(subscribe)
+```
 
 ### Parameters ###
 
@@ -188,7 +261,11 @@ NuGet:
 
 Creates an observable sequence from a specified Subscribe method implementation.
 
-	Rx.Observable.createWithDisposable(subscribe)
+### Syntax ###
+
+```js
+Rx.Observable.createWithDisposable(subscribe)
+```
 
 ### Parameters ###
 
@@ -239,7 +316,11 @@ NuGet:
 
 Returns an observable sequence that invokes the specified factory function whenever a new observer subscribes.
 
-	Rx.Observable.defer(observableFactory)
+### Syntax ###
+
+```js
+Rx.Observable.defer(observableFactory)
+```
 
 ### Parameters ###
 
@@ -249,6 +330,22 @@ Returns an observable sequence that invokes the specified factory function whene
 ### Return Value ###
 
 An observable sequence whose observers trigger an invocation of the given observable factory function.
+
+### Example ###
+
+The following example illustrates the defer method which returns an observable sequence of a single value of 42.  The single value is deferred in creation until subscribe is called.
+
+```js
+var obs = Rx.Observable.defer( function () {
+	return Rx.Observable.returnValue(42);
+});
+
+obs.subscribe( function (x) {
+	console.log(x);
+});
+
+=> 42
+```
 
 ### Dependencies ###
 
@@ -265,25 +362,454 @@ NuGet:
 - RxJS-Main
 
 ## <a id="forIn"></a>forIn
-## <a id="forkJoin1"></a>forkJoin1
+
+### Syntax ###
+
+### Parameters ###
+
+### Return Value ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.exprimental.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Experimental
+
+## <a id="forkJoin1"></a>forkJoin
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Experimental
+
 ## <a id="fromArray"></a>fromArray
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="generate"></a>generate
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="generateWithAbsoluteTime"></a>generateWithAbsoluteTime
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.time.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Time
+
 ## <a id="generateWithRelativeTime"></a>generateWithRelativeTime
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.time.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Time
+
 ## <a id="ifThen"></a>ifThen
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.experimental.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Experimental
+
 ## <a id="interval"></a>interval
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.time.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Time
+
 ## <a id="merge1"></a>merge
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="never"></a>never
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="onErrorResumeNext1"></a>onErrorResumeNext
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="range"></a>range
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="repeat1"></a>repeat
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="returnValue"></a>returnValue
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="start"></a>start
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="switchCase"></a>switchCase
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="timer"></a>timer
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.time.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Time
+
 ## <a id="toAsync"></a>toAsync
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="when"></a>when
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.joinpatterns.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-JoinPatterns
+
 ## <a id="whileDo"></a>whileDo
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.experimental.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Experimental
 
 ## _Observable Instance Methods_ ##
 
@@ -292,6 +818,9 @@ NuGet:
 Applies an accumulator function over an observable sequence, returning the result of the aggregation as a single element in the result sequence. The specified seed value is used as the initial accumulator value.  
 
 For aggregation behavior with incremental intermediate results, see scan method.
+
+
+### Syntax ###
 
 ```js
 obs.aggregate([seed], accumulator)
@@ -350,6 +879,8 @@ NuGet:
 
 Determines whether all elements of an observable sequence satisfy a condition.
 
+### Syntax ###
+
     obs.all(predicate)
 
 ### Parameters ###
@@ -392,7 +923,11 @@ NuGet:
 
 Propagates the observable sequence that reacts first.
 
-	obs.amb(second)
+### Syntax ###
+
+```js
+obs.amb(second)
+```
 
 ### Parameters ###
 
@@ -410,8 +945,10 @@ The following example illustrates the amb method which selects the obs2 as the s
 ```js
 var obs1 = Rx.Observable.timer(500);
 var obs2 = Rx.Observable.timer(300);
+
 var obs3 = obs1.amb(obs2);
 ```
+
 ### Dependencies ###
 
 Files:
@@ -427,17 +964,248 @@ NuGet:
 - RxJS-Main
 
 ## <a id="and"></a>and
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-JoinPatterns
+
+## <a id="any"></a>any
+
+Determines whether any element of an observable sequence satisfies a condition if provided, else if there are any items in the sequence.
+
+### Syntax ###
+
+```js
+obs.any([predicate])
+```
+
+### Parameters ###
+
+* predicate
+> _Optional_ **Funciton** - A function to test each element for a condition
+
+### Return Value ###
+
+An observable sequence containing a single element determining whether any elements in the source sequence pass the test in the specified predicate.
+
+### Example ###
+
+The following example demonstrates the any method without a predicate.  In this instance, the sequence is empty and will return an observable sequence with a single value of false.
+
+```js
+var obs = Rx.Observable.empty.any();
+obs.subscribe( function (a) {
+	console.log(a); // false
+});
+```
+
+The next example demonstrates the any method with a supplied predicate.  This instance will return an observable sequence with a single value of true as there are values that equal 2.
+
+```js
+var obs = Rx.Observable
+	.fromArray([1,2,3])
+	.any( function (x) {
+		return x === 2;
+	});
+obs.subscribe( function (a) {
+	console.log(a); // true
+});
+```
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.aggregates.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Aggregates
+
 ## <a id="asObservable"></a>asObservable
 ## <a id="average"></a>average
+
+Computes the average of an observable sequence of values that are obtained by invoking an optional transform function on each element of the input sequence.
+
+### Syntax ###
+
+```js
+obs.average([selector]);
+```
+
+### Parameters ###
+
+* selector
+> _Optional_ **Function** - A transform function to apply to each element.
+
+### Return Value ###
+
+An observable sequence containing a single element with the average of the sequence of values, or null if the source sequence is empty or contains only values that are null.
+
+### Example ###
+
+The following example demonstrate which computes the average of a given observable sequence.
+
+```js
+var obs = Rx.Observable.fromArray([1,2,3]);
+var avg = obs.average();
+
+avg.subscribe( function (a) {
+	console.log(a); // 2
+});
+```
+
+The next example demonstrates using a selector to project the value to be averaged.
+
+```js
+var arr = [{name: 'abc', count: 1}, {name: 'def', count: 3}];
+var obs = Rx.Observable.fromArray(arr);
+var avg = obs.average( function (x) {
+	return x.count;
+});
+
+avg.subscribe( function (a) {
+	console.log(a); // 2
+});
+```
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.aggregates.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Aggregates
+
 ## <a id="buffer"></a>buffer
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.coincidence.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Coincidence
+
 ## <a id="bufferWithCount"></a>bufferWithCount
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
+## <a id="bufferWithTime"></a>bufferWithTime
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.time.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Time
+
 ## <a id="bufferWithTimeOrCount"></a>bufferWithTimeOrCount
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.time.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Time
+
 ## <a id="catchException2"></a>catchException
 
 Continues an observable sequence that is terminated by an exception with the next observable sequence or handler which returns an observable sequence.
 
-	obs.catchException(handler)
-	obs.catchException(second)
+### Syntax ###
+
+```js
+obs.catchException(handler)
+obs.catchException(second)
+```
 
 ### Parameters ###
 
@@ -493,7 +1261,11 @@ NuGet:
 
 Concatenates the second observable sequence to the first observable sequence upon successful termination of the first.
 
-	obs.concat(second)
+### Syntax ###
+
+```js
+obs.concat(second)
+```
 
 ### Parameters ###
 
@@ -534,34 +1306,138 @@ NuGet:
 - RxJS-Main
 
 ## <a id="contains"></a>contains
-## <a id="count"></a>count
-## <a id="defaultIfEmpty"></a>defaultIfEmpty
-## <a id="delay"></a>delay
-## <a id="dematerialize"></a>dematerialize
-## <a id="distinct"></a>distinct
-## <a id="whildistinctUntilChangedeDo"></a>distinctUntilChanged
-## <a id="doAction"></a>doAction
 
-## <a id="doWhile"></a>doWhile
+Determines whether an observable sequence contains a specified element with an optional equality comparer function.
 
-Repeats the given Observable as long as the specified condition holds, where the condition is evaluated after each repeated Observable completed.
+### Syntax ###
 
-	obs.doWhile(condition)
+```js
+obs.contains(value, [comparer])
+```
 
 ### Parameters ###
 
-* condition
-> _Required_ **Function** - Condition that will be evaluated upon the completion of an iteration through the <paramref name="source"/>, to determine whether repetition of the source is required.
+* value
+> _Required_ **Object** - The value to locate in the source sequence.
+
+* comparer
+> _Optional_ **Function** - An equality comparer to compare elements.
 
 ### Return Value ###
 
-The observable sequence obtained by concatenating the observable sequence as long as the condition holds.
+An observable sequence containing a single element determining whether the source sequence contains an element that has the specified value.
 
 ### Example ###
 
+The following example demonstrates the contains method without a specified comparer.
+
+```js
+var obs = Rx.Observable.fromArray([1,2,3]);
+var con = obs.contains(2);
+
+con.subscribe( function (x) {
+	console.log(x); // true
+});
+```
+
+The next example demonstrates using a custom equality comparer.
+
+```js
+var arr = [{name: 'abc'}, {name: 'def'}];
+var obs = Rx.Observable.fromArray(arr);
+var con = obs.contains({name: 'abc'}, function (x, y) {
+	return x.name === y.name;
+});
+
+con.subscribe( function (x) {
+	console.log(x); // true
+});
+```
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.aggregates.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Aggregates
+
+## <a id="count"></a>count
+
+Returns an observable sequence containing a number that represents how many elements in the specified observable sequence satisfy a condition if supplied else the number of items in the observable sequence.
+
+### Syntax ###
+
+```js
+obs.count([predicate])
+```
+
+### Parameters ###
+
+* predicate
+> _Optional_ **Function** - An optional function to test each element for a condition.
+
 ### Return Value ###
 
-An observable sequence whose observers trigger an invocation of the given observable factory function.
+An observable sequence containing a single element with a number that represents how many elements in the input sequence satisfy the condition in the predicate function if supplied, else the number of items in the observable sequence.
+
+### Example ###
+
+The following example demonstrates the count function where the predicate is not supplied.
+
+```js
+var obs = Rx.Observable
+	.range(0, 10)
+	.count();
+
+obs.subscribe( function (x) {
+	console.log(x); // 10
+});
+```
+
+The next example demonstrates when the predicate funciton is supplied to determine how many in the observable sequence are greater than 5.
+
+```js
+var obs = Rx.Observable
+	.range(0, 10)
+	.count( function (x) {
+		return x > 5;
+	});
+
+obs.subscribe( function (x) {
+	console.log(x); // 4
+});
+```
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.aggregates.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Aggregates
+
+## <a id="defaultIfEmpty"></a>defaultIfEmpty
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
 
 ### Dependencies ###
 
@@ -577,64 +1453,2045 @@ NuGet:
 
 - RxJS-Main
 
+## <a id="delay"></a>delay
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.time.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Time
+
+## <a id="dematerialize"></a>dematerialize
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
+## <a id="distinct"></a>distinct
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
+## <a id="distinctUntilChanged"></a>distinctUntilChanged
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
+## <a id="doAction"></a>doAction
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
+## <a id="doWhile"></a>doWhile
+
+Repeats the given Observable as long as the specified condition holds, where the condition is evaluated after each repeated Observable completed.
+
+### Syntax ###
+
+```js
+obs.doWhile(condition)
+```
+
+### Parameters ###
+
+* condition
+> _Required_ **Function** - Condition that will be evaluated upon the completion of an iteration through the <paramref name="source"/>, to determine whether repetition of the source is required.
+
+### Return Value ###
+
+The observable sequence obtained by concatenating the observable sequence as long as the condition holds.
+
+### Example ###
+
+The following example illustrates the doWhile function which continues the sequence until the condition is false.
+
+```js
+var count = 0;
+var obs = Rx.Observable
+	.interval(500 /* ms */)
+	.doWhile( function () {
+		return ++count < 5;
+	});
+
+obs.subscribe (function (x) {
+	console.log(x);
+});
+
+=> 0 1 2 3 4
+```
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.experimental.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Experimental
+
 ## <a id="elementAt"></a>elementAt
+
+Returns the element at a specified index in a sequence.
+
+### Syntax ###
+
+```js
+obs.elementAt(index)
+```
+
+### Parameters ###
+
+* index
+> _Required_ **Number** - The zero-based index of the element to retrieve.
+
+## Return Value ###
+
+An observable sequence that produces the element at the specified position in the source sequence.
+
+### Example ###
+
+The following example illustrates using the elementAt to get the third item in the observable sequence.
+
+```js
+var obs = Rx.Obervable
+	.range(0, 10)
+	.elementAt(3);
+
+obs.subscribe( function (x) {
+	console.log(x);
+});
+
+=> 3
+```
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.aggregates.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Aggregates
+
 ## <a id="elementAtOrDefault"></a>elementAtOrDefault
+
+Returns the element at a specified index in a sequence or a default value if the index is out of range.
+
+### Syntax ###
+
+```js
+obs.elementAtOrDefault(index, [defaultValue])
+```
+
+### Parameters ###
+
+* index
+> _Required_ **Number** - The zero-based index of the element to retrieve.
+
+* defaultValue
+> _Optional_ **Object** - The default value if the index is outside the bounds of the source sequence.  If not supplied, the value will be null.
+
+### Return Value ###
+
+An observable sequence that produces the element at the specified position in the source sequence, or a default value if the index is outside the bounds of the source sequence.
+
+### Example ###
+
+The following example illustrates using the elementAtOrDefault to get a value
+
+```js
+var obs = Rx.Obervable
+	.range(0, 10)
+	.elementAtOrDefault(11, -1);
+
+obs.subscribe( function (x) {
+	console.log(x);
+});
+
+=> -1
+```
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.aggregates.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Aggregates
+
 ## <a id="empty"></a>empty
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="expand"></a>expand
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.experimental.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Experimental
+
 ## <a id="finallyAction"></a>finallyAction
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="first"></a>first
+
+Returns the first element of an observable sequence that satisfies the condition in the predicate if provided, else the first element in the observable sequence.
+
+### Syntax ###
+
+```js
+obs.first([predicate])
+```
+
+### Parameters ###
+
+* predicate
+> _Optional_ **Function** - A predicate function to evaluate for elements in the source sequence.
+
+### Return Value ###
+
+Sequence containing the first element in the observable sequence that satisfies the condition in the predicate if supplied, else the first element in the observable sequence.
+
+### Example ###
+
+The following is an example of using the first method to produce an observable sequence with the first value.
+
+```js
+var obs = Rx.Observable
+	.range(0, 10)
+	.first();
+
+obs.subscribe( function (x) {
+	console.log(x);
+});
+
+=> 0
+```
+
+The next example shows an error if there are no elements in the sequence.
+
+```js
+var obs = Rx.Observable
+	.empty()
+	.first();
+
+obs.subscribe( 
+	function (x) {
+		console.log(x);
+	},
+	function (err) {
+		console.log('Error!');
+	});
+
+=> Error!
+```
+
+The next example uses the predicate to find the first value greater than 5.
+
+```js
+var obs = Rx.Observable
+	.fromArray([1,3,5,7,9])
+	.first( function (x) {
+		return x > 5;
+	});
+
+=> 7
+```
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.aggregates.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Aggregates
+
 ## <a id="firstOrDefault"></a>firstOrDefault
+
+Returns the first element of an observable sequence that satisfies the condition in the predicate, or a default value if no such element exists.
+
+### Syntax ###
+
+```js
+obs.firstOrDefault([predicate], [defaultValue])
+```
+
+### Parameters ###
+
+* predicate
+> _Optional_ **Function** - A predicate function to evaluate for elements in the source sequence.
+
+* defaultValue
+> _Optional_ **Any** - The default value if no such element exists.  If not specified, defaults to null.
+
+### Return Value ###
+
+Sequence containing the first element in the observable sequence that satisfies the condition in the predicate, or a default value if no such element exists.
+
+### Example ###
+
+The following example demonstrates the firstOrDefault method supplying no default value.
+
+```js
+var obs = Rx.Observable
+	.empty()
+	.firstOrDefault();
+
+obs.subscribe( function (x) {
+	console.log(x);
+});
+
+=> null
+```
+
+The next example demonstrates the firstOrDefault with a default value and no predicate.
+
+```js
+var obs = Rx.Observable
+	.empty()
+	.firstOrDefault(null, 0);
+
+obs.subscribe( function (x) {
+	console.log(x);
+});
+
+=> 0
+```
+
+The final example is using a predicate and a default value with the firstOrDefault method.
+
+```js
+var obs = Rx.Observable
+	.range(0, 5)
+	.firstOrDefault(function (x) { return x > 5; }, 0);
+
+obs.subscribe( function (x) {
+	console.log(x);
+});
+
+=> 0
+```
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.aggregates.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Aggregates
+
 ## <a id="forkJoin2"></a>forkJoin
+
+### Syntax ###
+
+### Parameters ###
+
+### Return Value ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.experimental.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Experimental
+
 ## <a id="groupBy"></a>groupBy
+
+### Syntax ###
+
+### Parameters ###
+
+### Return Value ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="groupByUntil"></a>groupByUntil
+
+### Syntax ###
+
+### Parameters ###
+
+### Return Value ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="groupJoin"></a>groupJoin
+
+### Syntax ###
+
+### Parameters ###
+
+### Return Value ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.coincidence.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Coincidence
+
 ## <a id="ignoreElements"></a>ignoreElements
+
+### Syntax ###
+
+### Parameters ###
+
+### Return Value ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
+## <a id="isEmpty"></a>isEmpty
+
+Determines whether an observable sequence is empty.
+
+### Syntax ###
+
+```js
+obs.isEmpty()
+```
+
+### Return Value ###
+
+An observable sequence containing a single element determining whether the source sequence is empty.
+
+### Example ###
+
+The following example demonstrates the isEmpty method which returns a boolean indicating whether the observable sequence is empty.
+
+```js
+var obs1 = Rx.Observable
+	.returnValue(42)
+	.isEmpty();
+
+obs1.subscribe( function (x) {
+	console.log(x);
+});
+
+=> false
+
+var obs2 = Rx.Observable
+	.empty()
+	.isEmpty();
+
+obs1.subscribe( function (x) {
+	console.log(x);
+});
+
+=> true
+```
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.aggregates.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Aggregates
+
 ## <a id="join"></a>join
+
+### Syntax ###
+
+### Parameters ###
+
+### Return Value ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.coincidence.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Coincidence
+
 ## <a id="last"></a>last
+
+Returns the last element of an observable sequence that satisfies the condition in the predicate is supplied, else the last element in the observable sequence.
+
+### Syntax ###
+
+```js
+obs.last([predicate])
+```
+
+### Parameters ###
+
+* predicate
+> _Optional_ **Function** - A predicate function to evaluate for elements in the source sequence.
+
+### Return Value ###
+
+Sequence containing the last element in the observable sequence that satisfies the condition in the predicate if supplied, else an observable with the last element in the sequence.
+
+### Example ###
+
+The following example illustrates the last method which returns a sequence with the last element.
+
+```js
+var obs = Rx.Observable
+	.range(0, 10)
+	.last();
+
+obs.subscribe( function (x) {
+	console.log(x);
+});
+
+=> 9
+```
+
+The next example shows an error if there are no elements in the sequence.
+
+```js
+var obs = Rx.Observable
+	.empty()
+	.last();
+
+obs.subscribe( 
+	function (x) {
+		console.log(x);
+	},
+	function (err) {
+		console.log('Error!');
+	});
+
+=> Error!
+```
+
+The final example demonstrates using a predicate to find the last matching element.
+
+```js
+var obs = Rx.Observable
+	.fromArray([1,7,7,3,5])
+	.last( function (x) {
+		return x > 5;
+    });
+
+obs.subscribe( function (x) {
+	console.log(x);
+});
+
+=> 7
+```
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.aggregates.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Aggregates
+
 ## <a id="lastOrDefault"></a>lastOrDefault
+
+Returns the last element of an observable sequence that satisfies the condition in the predicate, or a default value if no such element exists.
+
+### Syntax ###
+
+```js
+obs.lastOrDefault([predicate], [defaultValue])
+```
+
+### Parameters ###
+
+* predicate 
+> _Optional_ **Function** - A predicate function to evaluate for elements in the source sequence.
+
+* defaultValue 
+> _Optional_ **Any** - The default value if no such element exists.  If not specified, defaults to null.
+
+### Return Value ###
+
+Sequence containing the last element in the observable sequence that satisfies the condition in the predicate, or a default value if no such element exists.
+
+### Example ###
+
+The following example demonstrates the firstOrDefault method supplying no default value.
+
+```js
+var obs = Rx.Observable
+	.empty()
+	.lastOrDefault();
+
+obs.subscribe( function (x) {
+	console.log(x);
+});
+
+=> null
+```
+
+The next example demonstrates the firstOrDefault with a default value and no predicate.
+
+```js
+var obs = Rx.Observable
+	.empty()
+	.lastOrDefault(null, 0);
+
+obs.subscribe( function (x) {
+	console.log(x);
+});
+
+=> 0
+```
+
+The final example is using a predicate and a default value with the lastOrDefault method.
+
+```js
+var obs = Rx.Observable
+	.range(0, 5)
+	.lastOrDefault(function (x) { return x > 5; }, 0);
+
+obs.subscribe( function (x) {
+	console.log(x);
+});
+
+=> 0
+```
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.aggregates.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Aggregates
+
 ## <a id="max"></a>max
+
+Returns the maximum value in an observable sequence according to the specified comparer.
+
+### Syntax ###
+
+```js
+obs.max([selector])
+```
+
+### Parameters ###
+
+* comparer
+> _Optional_ **Function** - Comparer used to compare key values.
+
+### Return Value ###
+
+An observable sequence containing a single element with the maximum element in the source sequence.
+
+### Example ###
+
+The first example demonstrates using max to get the maximum number in a sequence.
+
+```js
+var obs = Rx.Observable
+	.fromArray([1,3,5,7,8,6,4,2])
+	.max();
+
+obs.subscribe( function (x) {
+	console.log(x);
+});
+
+=> 8
+```
+
+Optionally, a custom comparer can be applied to determine which is the maximum element.
+
+```js
+function comparer (x, y) {
+	var xn = x.name, yn = y.name;
+	if (xn > yn) {
+		return 1;
+	} else if (xn < yn) {
+		return -1;
+	}
+	return 0;
+}
+
+var arr = [ { name: 'abc' }, { name: 'def' } ];
+var obs = Rx.Observable
+	.fromArray(arr)
+	.max(comparer);
+
+obs.subscribe( function (x) {
+	console.log(x);
+});
+
+=> 3
+```
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.aggregates.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Aggregates
+
 ## <a id="maxBy"></a>maxBy
+
+Returns the elements in an observable sequence with the maximum key value.
+
+### Syntax ###
+
+```js
+obs.maxBy([keySelector], [comparer])
+```
+
+### Parameters ###
+
+* keySelector
+> _Required_ **Function** - Key selector function.
+
+* comparer
+> _Optional_ **Function** - Comparer used to compare key values.
+
+### Example ###
+
+```js
+var arr = [{ count: 24 }, { count: 42 }]
+var obs = Rx.Observable
+	.fromArray(arr)
+	.maxBy( function (x) {
+		return x.count;
+	});
+
+obs.subscribe( function (x) {
+	console.log(x);
+});
+
+=> [{ count: 42 }, { count: 24 }]
+```
+
+```js
+function comparer (x, y) {
+	if (x > y) {
+		return 1;
+	} else if (x < y) {
+		return -1;
+	}
+	return 0;
+}
+
+var arr = [{ name: 'abc' }, { name: 'def' }]
+var obs = Rx.Observable
+	.fromArray(arr)
+	.maxBy( 
+		function (x) {
+			return x.count;
+		},
+		comparer);
+
+obs.subscribe( function (x) {
+	console.log(x);
+});
+
+=> [{ name: 'def' }, { name: 'abc' }]
+```
+
+### Return Value ###
+
+An observable sequence containing a list of zero or more elements that have a maximum key value.
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.aggregates.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Aggregates
+
 ## <a id="merge2"></a>merge
+
+### Syntax ###
+
+```js
+obs.merge(maxConcurrent)
+obs.merge(other)
+```
+
+### Parameters ###
+
+### Return Value ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="mergeObservable"></a>mergeObservable
+
+### Syntax ###
+
+```js
+obs.mergeObservable()
+```
+
+### Parameters ###
+
+### Return Value ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="min"></a>min
+
+### Syntax ###
+
+```js
+obs.min([comparer])
+```
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.aggregates.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Aggregates
+
 ## <a id="minBy"></a>minBy
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.aggregates.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Aggregates
+
 ## <a id="multicast"></a>multicast
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.binding.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Binding
+
 ## <a id="observeOn"></a>observeOn
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="onErrorResumeNext2"></a>onErrorResumeNext
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="publish"></a>publish
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.binding.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Binding
+
 ## <a id="publishLast"></a>publishLast
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.binding.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Binding
+
 ## <a id="publishValue"></a>publishValue
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.binding.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Binding
+
 ## <a id="refCount"></a>refCount
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.binding.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Binding
+
 ## <a id="repeat2"></a>repeat
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="replay"></a>replay
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.binding.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Binding
+
 ## <a id="retry"></a>retry
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="sample"></a>sample
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="scan"></a>scan
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="select"></a>select
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="selectMany"></a>selectMany
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="single"></a>single
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.aggregates.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Aggregates
+
 ## <a id="singleOrDefault"></a>singleOrDefault
-## <a id="single"></a>single
-## <a id="singleOrDefault"></a>singleOrDefault
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.aggregates.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Aggregates
+
+## <a id="skip"></a>skip
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
+## <a id="skipLast"></a>skipLast
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.time.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Time
+
 ## <a id="skipUntil"></a>skipUntil
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="skipWhile"></a>skipWhile
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="startWith"></a>startWith
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="subscribe"></a>subscribe
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="subscribeOn"></a>subscribeOn
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="sum"></a>sum
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.aggregates.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Aggregates
+
 ## <a id="switchLatest"></a>switchLatest
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="take"></a>take
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="takeLast"></a>takeLast
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.time.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Time
+
+## <a id="takeLastBuffer"></a>takeLastBuffer
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.time.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Time
+
 ## <a id="takeUntil"></a>takeUntil
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="takeWhile"></a>takeWhile
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="throwException"></a>throwException
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="timeInterval"></a>timeInterval
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.time.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Time
+
 ## <a id="timeout"></a>timeout
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.time.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Time
+
 ## <a id="toArray"></a>toArray
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="using"></a>using
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="where"></a>where
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="window"></a>window
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.coincidence.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Coincidence
+
 ## <a id="windowWithCount"></a>windowWithCount
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="windowWithTime"></a>windowWithTime
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.time.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Time
+
 ## <a id="windowWithTimeOrCount"></a>windowWithTimeOrCount
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.time.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Time
+
 ## <a id="zip"></a>zip
+
+### Syntax ###
+
+### Parameters ###
+
+### Example ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
