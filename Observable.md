@@ -112,6 +112,7 @@ Observable instance methods:
 - [takeLastBuffer](#takeLastBuffer)
 - [takeUntil](#takeUntil)
 - [takeWhile](#takeWhile)
+- [throttle](#throttle)
 - [throwException](#throwException)
 - [timeInterval](#timeInterval)
 - [timeout](#timeout)
@@ -130,11 +131,49 @@ Observable instance methods:
 
 ### Syntax ###
 
+Propagates the observable sequence that reacts first.
+
+```js
+Rx.Observable.amb(args...)
+Rx.Observable.amb(sources)
+```
+
 ### Parameters ###
+
+* sources
+> _Required_ **Array** - Observable sources competing to react first.
 
 ### Return Value ###
 
+An observable sequence that surfaces any of the given sequences, whichever reacted first.
+
 ### Example ###
+
+```js
+var obs = Rx.Observable.amb(
+	Rx.Observable.timer(500).select(function () { return 'foo'; }),
+	Rx.Observable.timer(200).select(function () { return 'bar'; })
+);
+
+obs.subscribe( function (x) {
+	console.log(x);
+});
+
+=> bar
+```
+
+```js
+var obs = Rx.Observable.amb([
+	Rx.Observable.timer(500).select(function () { return 'foo'; }),
+	Rx.Observable.timer(200).select(function () { return 'bar'; })
+]);
+
+obs.subscribe( function (x) {
+	console.log(x);
+});
+
+=> bar
+```
 
 ### Dependencies ###
 
@@ -153,6 +192,11 @@ NuGet:
 ## <a id="catchException1"></a>catchException
 
 ### Syntax ###
+
+```js
+Rx.Observable.catchException(args...)
+Rx.Observable.catchException(sources)
+```
 
 ### Parameters ###
 
@@ -177,6 +221,11 @@ NuGet:
 ## <a id="concat1"></a>concat
 
 ### Syntax ###
+
+```js
+Rx.Observable.concat(args...)
+Rx.Observable.concat(sources)
+```
 
 ### Parameters ###
 
@@ -362,6 +411,10 @@ NuGet:
 - RxJS-Main
 
 ## <a id="forIn"></a>forIn
+
+```js
+Rx.Observable.forIn(resultSelector)
+```
 
 ### Syntax ###
 
@@ -1044,6 +1097,46 @@ NuGet:
 - RxJS-Aggregates
 
 ## <a id="asObservable"></a>asObservable
+
+Hides the identity of an observable sequence.
+
+### Syntax ###
+
+```js
+obs.asObservable()
+```
+
+### Return Value
+
+An observable sequence that hides the identity of the source sequence.
+
+### Example ###
+
+The following example hides the identity of an Subject.
+
+```js
+var subject = new Rx.Subject();
+var obs = subject.asObservable();
+
+console.log(subject === obs);
+
+=> false
+```
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="average"></a>average
 
 Computes the average of an observable sequence of values that are obtained by invoking an optional transform function on each element of the input sequence.
@@ -1072,8 +1165,10 @@ var obs = Rx.Observable.fromArray([1,2,3]);
 var avg = obs.average();
 
 avg.subscribe( function (a) {
-	console.log(a); // 2
+	console.log(a);
 });
+
+=> 2
 ```
 
 The next example demonstrates using a selector to project the value to be averaged.
@@ -1086,8 +1181,10 @@ var avg = obs.average( function (x) {
 });
 
 avg.subscribe( function (a) {
-	console.log(a); // 2
+	console.log(a);
 });
+
+=> 2
 ```
 
 ### Dependencies ###
@@ -1130,11 +1227,66 @@ NuGet:
 
 ## <a id="bufferWithCount"></a>bufferWithCount
 
+Projects each element of an observable sequence into zero or more buffers which are produced based on element count information.
+
 ### Syntax ###
+
+```js
+obs.bufferWithCount(count, [skip])
+```
 
 ### Parameters ###
 
+* count
+> _Required_ **Number** - Length of each buffer.
+
+* skip 
+> _Optional_ **Number** - Number of elements to skip between creation of consecutive buffers. If not provided, defaults to the count.
+
+### Return Value ###
+
+An observable sequence of buffers.
+
 ### Example ###
+
+```js
+var range = Rx.Observable.range(0, 10);
+
+range
+	.bufferWithCount(2)
+	.subscribe( function (x) {
+		console.log(x);
+	});
+
+=>
+[ 0, 1 ]
+[ 2, 3 ]
+[ 4, 5 ]
+[ 6, 7 ]
+[ 8, 9 ]
+```
+
+```js 
+var range = Rx.Observable.range(0, 10);
+
+range
+	.bufferWithCount(2,, 1)
+	.subscribe( function (x) {
+		console.log(x);
+	});
+
+=>
+[ 0, 1 ]
+[ 1, 2 ]
+[ 2, 3 ]
+[ 3, 4 ]
+[ 4, 5 ]
+[ 5, 6 ]
+[ 6, 7 ]
+[ 7, 8 ]
+[ 8, 9 ]
+[ 9 ]
+```
 
 ### Dependencies ###
 
@@ -1257,6 +1409,25 @@ NuGet:
 - RxJS-Main
 
 ## <a id="combineLatest"></a>combineLatest
+
+### Syntax ###
+
+### Return Value ###
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Main
+
 ## <a id="concat2"></a>concat
 
 Concatenates the second observable sequence to the first observable sequence upon successful termination of the first.
@@ -1289,6 +1460,8 @@ var obs3 = obs1.concat(obs2);
 obs3.subscribe( function (x) {
 	console.log(x);
 });
+
+=> 1 2
 ```
 
 ### Dependencies ###
@@ -1336,8 +1509,10 @@ var obs = Rx.Observable.fromArray([1,2,3]);
 var con = obs.contains(2);
 
 con.subscribe( function (x) {
-	console.log(x); // true
+	console.log(x);
 });
+
+=> true
 ```
 
 The next example demonstrates using a custom equality comparer.
@@ -1350,8 +1525,10 @@ var con = obs.contains({name: 'abc'}, function (x, y) {
 });
 
 con.subscribe( function (x) {
-	console.log(x); // true
+	console.log(x);
 });
+
+=> true
 ```
 
 ### Dependencies ###
@@ -1478,9 +1655,17 @@ NuGet:
 
 ## <a id="dematerialize"></a>dematerialize
 
+Dematerializes the explicit notification values of an observable sequence as implicit notifications.
+
 ### Syntax ###
 
-### Parameters ###
+```js
+obs.dematerialize()
+```
+
+### Return Value ###
+
+An observable sequence exhibiting the behavior corresponding to the source sequence's notification values.
 
 ### Example ###
 
@@ -1522,11 +1707,55 @@ NuGet:
 
 ## <a id="distinctUntilChanged"></a>distinctUntilChanged
 
+Returns an observable sequence that contains only distinct contiguous elements according to the keySelector and the comparer.
+
 ### Syntax ###
+
+```js
+obs.distinctUntilChanged([keySelector], [comparer])
+```
 
 ### Parameters ###
 
+* keySelector
+> _Optional_ **Function** - A function to compute the comparison key for each element. If not provided, it projects the value
+
+* comparer
+> _Optional_ **Function** - Equality comparer for computed key values. If not provided, defaults to an equality comparer function.
+
+### Return Value ###
+
+An observable sequence only containing the distinct contiguous elements, based on a computed key value, from the source sequence.
+
 ### Example ###
+
+```js
+var obs = Rx.Observable.fromArray([1,1,3,3,5,5,1]);
+
+obs
+	.disinctUntilChanged()
+	.subscribe( function (x) {
+		console.log(x);
+	});
+
+=> 1 3 5 1
+```
+
+```js
+function comparer (e1, e2) {
+	return e1.clientX === e2.clientX && e1.clientY === e2.clientY;
+}
+
+function getMouseCoords (e) {
+	return { clientX: e.clientX, clientY: e.clientY };
+}
+
+var obs = Rx.Observable.fromEvent(document, 'mousemove');
+	.distinctUntilChanged(getMouseCoords, comparer)
+	.subscribe( function (x) {
+		results.innerHTML = 'X: ' + e.clientX + ' Y: ' + e.clientY;
+	});
+```
 
 ### Dependencies ###
 
@@ -1544,11 +1773,90 @@ NuGet:
 
 ## <a id="doAction"></a>doAction
 
+Invokes an action for each element in the observable sequence and invokes an action upon graceful or exceptional termination of the observable sequence.
+
+This method can be used for debugging, logging, etc. of query behavior by intercepting the message stream to run arbitrary actions for messages on the pipeline.
+
+
+        /// &#10;
+        /// &#10;1 - observable.doAction(observer);
+        /// &#10;2 - observable.doAction(onNext);
+        /// &#10;3 - observable.doAction(onNext, onError);
+        /// &#10;4 - observable.doAction(onNext, onError, onCompleted);
+        /// </summary>
+        /// <param name="observerOrOnNext">Action to invoke for each element in the observable sequence or an observer.</param>
+        /// <param name="onError">[Optional] Action to invoke upon exceptional termination of the observable sequence. Used if only the observerOrOnNext parameter is also a function.</param>
+        /// <param name="onCompleted">[Optional] Action to invoke upon graceful termination of the observable sequence. Used if only the observerOrOnNext parameter is also a function.</param>>  
+
 ### Syntax ###
+
+```js
+obs.doAction(observer)
+obs.doAction(onNext, [onError], [onCompleted])
+```
 
 ### Parameters ###
 
+* observer
+> _Required_ **Observer** - Observer whose methods to invoke as part of the source sequence's observation.
+
+Or if using functions to represent the actions
+
+* onNext 
+> _Required_ **Function** - Action to invoke for each element in the observable sequence.
+
+* onError
+> _Optional_ **Function** - Action to invoke upon exceptional termination of the observable sequence.
+
+* onCompleted
+> _Optional_ **Function** -  Action to invoke upon graceful termination of the observable sequence.
+
+### Return Value ###
+
+The source sequence with the side-effecting behavior applied.
+
 ### Example ###
+
+```js
+var observer = Rx.Observer.create(
+	function (next) {
+		console.log('Next: ' + next);
+	},
+	function (error) {
+		console.log('Error: ' + error);
+	},
+	function () {
+		console.log('Completed');
+	});
+
+var obs = Rx.Observable.returnValue(42)
+	.doAction(observer)
+	.subscribe();
+
+=>
+Next: 42
+Completed
+```
+
+```js
+function oNext (next) {
+	console.log('Next: ' + next);
+}
+
+function onError (error) {
+	console.log('Error: ' + error.message);
+}
+
+function onCompleted() {
+	console.log('Completed');
+}
+
+var obs = Rx.Observable.throwException(new Error('Error'))
+	.doAction(onNext, onError, onCompleted)
+	.subscribe();
+
+Error: Error
+```
 
 ### Dependencies ###
 
