@@ -140,8 +140,8 @@ Rx.Observable.amb(sources)
 
 ### Parameters ###
 
-* sources
->  _Required_  **Array**  - Observable sources competing to react first.
+*  sources
+> _Required_ **Array** - Observable sources competing to react first.
 
 ### Return Value ###
 
@@ -207,7 +207,7 @@ Rx.Observable.catchException(sources)
 ### Parameters ###
 
 *  sources
->  _Required_  **Array** - Observable sequences to catch exceptions for as either an array or arguments.
+> _Required_ **Array** - Observable sequences to catch exceptions for as either an array or arguments.
 
 ### Return Value ###
 
