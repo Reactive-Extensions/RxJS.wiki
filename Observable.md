@@ -140,6 +140,9 @@ Rx.Observable.amb(sources)
 
 ### Parameters ###
 
+* accumulator
+> _Required_ **Function** - An accumulator function to be invoked on each element.
+
 *  sources
 > _Required_ **Array** - Observable sources competing to react first.
 
