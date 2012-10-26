@@ -141,13 +141,15 @@ Rx.Observable.amb(sources)
 ### Parameters ###
 
 * sources
-> _Required_ **Array** - Observable sources competing to react first.
+>  _Required_  **Array**  - Observable sources competing to react first.
 
 ### Return Value ###
 
-An observable sequence that surfaces any of the given sequences, whichever reacted first.
+An observable sequence that surfaces any of the given sequences, whichever reacted first.  
 
 ### Example ###
+
+The amb method can use the form of either an array of Observable sequences or arguments of Observable sequences.  In the first example, this the observable sequence will be bar which reacts first.
 
 ```js
 var obs = Rx.Observable.amb(
@@ -161,6 +163,8 @@ obs.subscribe( function (x) {
 
 => bar
 ```
+
+Alternatively, an array can be provided of Observable sequences with the same example.
 
 ```js
 var obs = Rx.Observable.amb([
@@ -191,6 +195,8 @@ NuGet:
 
 ## <a id="catchException1"></a>catchException
 
+Continues an observable sequence that is terminated by an exception with the next observable sequence.  The sources can be either an array of Observable sequences or arguments of Observable sequences.
+
 ### Syntax ###
 
 ```js
@@ -200,9 +206,36 @@ Rx.Observable.catchException(sources)
 
 ### Parameters ###
 
+*  sources
+>  _Required_  **Array** - Observable sequences to catch exceptions for as either an array or arguments.
+
 ### Return Value ###
 
+An observable sequence containing elements from consecutive source sequences until a source sequence terminates successfully.
+
 ### Example ###
+
+```js
+var obs1 = Rx.Observable.throwException(new Error('error'));
+var obs2 = Rx.Observable.returnValue(42);
+
+var obs3 = Rx.Observable.catchException(obs1, obs2);
+
+obs3.subscribe( function (x) {
+    console.log(x);
+});
+
+=> 42
+```
+
+Alternatively, an array can be supplied instead of arguments.
+
+```js
+var obs1 = Rx.Observable.throwException(new Error('error'));
+var obs2 = Rx.Observable.returnValue(42);
+
+var obs3 = Rx.Observable.catchException([obs1, obs2]);
+```
 
 ### Dependencies ###
 
