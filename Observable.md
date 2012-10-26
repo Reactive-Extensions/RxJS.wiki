@@ -1443,9 +1443,27 @@ NuGet:
 
 ## <a id="combineLatest"></a>combineLatest
 
+Merges the observable sequences into one observable sequence by using the selector function whenever one of the observable sequences produces an element.
+
 ### Syntax ###
 
+```js
+obs.combineLatest(... Observable args, resultSelector);
+```
+
+### Parameters ###
+
+* Observable args
+> _Required_ **Observable** - Observable sources.
+
+* resultSelector
+> _Required_ **Function** - Function to invoke whenever either of the sources produces an element.
+
 ### Return Value ###
+
+An observable sequence containing the result of combining elements of all sources using the specified result selector function.
+
+### Example ###
 
 ### Dependencies ###
 
