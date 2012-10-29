@@ -141,7 +141,8 @@ Rx.Observable.amb(sources)
 ### Parameters ###
 
 * sources
-> _Required_ **Array** - Observable sources competing to react first.
+
+  > _Required_ **Array** - Observable sources competing to react first.
 
 ### Return Value ###
 
