@@ -494,6 +494,7 @@ obs.doWhile(condition);
 ### Parameters ###
 
 * condition
+
   > _Required_ **Function** - Condition that will be evaluated upon the completion of an iteration through the source, to determine whether repetition of the source is required.
 
 ### Return Value ###
