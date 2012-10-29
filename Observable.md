@@ -14,6 +14,7 @@ Observable methods:
 - [create](#create)
 - [createWithDisposable](#createWithDisposable)
 - [defer](#defer)
+- [doWhile](#doWhile)
 - [forIn](#forIn)
 - [forkJoin](#forkJoin1)
 - [fromArray](#fromArray)
@@ -208,7 +209,8 @@ Rx.Observable.catchException(sources)
 ### Parameters ###
 
 *  sources
-> _Required_ **Array** - Observable sequences to catch exceptions for as either an array or arguments.
+
+  > _Required_ **Array** - Observable sequences to catch exceptions for as either an array or arguments.
 
 ### Return Value ###
 
@@ -254,6 +256,8 @@ NuGet:
 
 ## <a id="concat1"></a>concat
 
+Concatenates all of the specified observable sequences, as long as the previous observable sequence terminated successfully.
+
 ### Syntax ###
 
 ```js
@@ -263,9 +267,39 @@ Rx.Observable.concat(sources)
 
 ### Parameters ###
 
+* sources
+
+  > _Required_ **Array** - Observable sequences to concatenate.
+
 ### Return Value ###
 
+An observable sequence that contains the elements of each given sequence, in sequential order.
+
 ### Example ###
+
+The following example illustrates concatenating two observable sequences using the Rx.Observable.concat method.
+
+```js
+var source1 = Rx.Observable.returnValue(42);
+var source2 = Rx.Observable.returnValue(56);
+
+var obs = Rx.Observable.concat(source1, source2);
+
+obs.subscribe( function (x) {
+	console.log(x);
+});
+
+=> 42, 56
+```
+
+Alternatively, an array can be supplied instead of arguments.
+
+```js
+var source1 = Rx.Observable.returnValue(42);
+var source2 = Rx.Observable.returnValue(56);
+
+var obs = Rx.Observable.concat([source1, source2]);
+```
 
 ### Dependencies ###
 
@@ -294,7 +328,8 @@ Rx.Observable.create(subscribe)
 ### Parameters ###
 
 * subscribe
-> _Required_ **Function** - Implementation of the resulting observable sequence's subscribe method, returning a function that will be wrapped in an Disposable.
+
+  > _Required_ **Function** - Implementation of the resulting observable sequence's subscribe method, returning a function that will be wrapped in an Disposable.
 
 ### Example ###
 
@@ -353,7 +388,8 @@ Rx.Observable.createWithDisposable(subscribe)
 ### Parameters ###
 
 * subscribe
-> _Required_ **Function** - Implementation of the resulting observable sequence's subscribe method.
+
+  > _Required_ **Function** - Implementation of the resulting observable sequence's subscribe method.
 
 ### Return Value ###
 
@@ -408,7 +444,8 @@ Rx.Observable.defer(observableFactory)
 ### Parameters ###
 
 * observableFactory
-> _Required_ **Function** - Observable factory function to invoke for each observer that subscribes to the resulting sequence.
+
+  > _Required_ **Function** - Observable factory function to invoke for each observer that subscribes to the resulting sequence.
 
 ### Return Value ###
 
@@ -444,19 +481,95 @@ NuGet:
 
 - RxJS-Main
 
-## <a id="forIn"></a>forIn
+## <a id="doWhile"></a>doWhile
 
-```js
-Rx.Observable.forIn(resultSelector)
-```
+Repeats the given source as long as the specified source holds, where the condition is evaluated after each repeated source completed.
 
 ### Syntax ###
 
+```js
+obs.doWhile(condition);
+```
+
 ### Parameters ###
+
+* condition
+  > _Required_ **Function** - Condition that will be evaluated upon the completion of an iteration through the source, to determine whether repetition of the source is required.
 
 ### Return Value ###
 
+The observable sequence obtained by concatenating the source sequence as long as the condition holds.
+
 ### Example ###
+
+```js
+var i = 0;
+var range = Rx.Observable.range(0, 10);
+
+var obs = range.doWhile( function () {
+	return ++i < 3;
+});
+
+obs.subscribe( function (x) {
+	console.log(x);
+});
+
+=> 1, 2
+```
+
+### Dependencies ###
+
+Files:
+
+- rx.js
+- rx.exprimental.js
+
+NPM:
+
+- rx module
+
+NuGet:
+
+- RxJS-Experimental
+
+## <a id="forIn"></a>forIn
+
+Concatenates the observable sequences obtained by running the resultSelector for each element in the given array.
+
+### Syntax ###
+
+```js
+Rx.Observable.forIn(source, resultSelector)
+```
+
+### Parameters ###
+
+* source
+
+  > _Required_ **Array** - Array source for which each element will be mapped onto an observable source that will be concatenated in the result sequence.
+
+* resultSelector
+  > _Required_ **Function** - Function to select an observable source for each element in the source.
+
+### Return Value ###
+
+The observable sequence obtained by concatenating the sources returned by resultSelector for each element in the source.
+
+### Example ###
+
+```js
+var arr = [1,2,3];
+
+var obs = Rx.Observable.forIn(arr, function (x) {
+	return x * x;
+});
+
+obs.subscribe( function (x) {
+	console.log(x);
+});
+
+x => 1, 4, 9
+```
 
 ### Dependencies ###
 
