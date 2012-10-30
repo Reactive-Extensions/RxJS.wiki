@@ -550,6 +550,7 @@ Rx.Observable.forIn(source, resultSelector)
   > _Required_ **Array** - Array source for which each element will be mapped onto an observable source that will be concatenated in the result sequence.
 
 * resultSelector
+
   > _Required_ **Function** - Function to select an observable source for each element in the source.
 
 ### Return Value ###
@@ -589,11 +590,52 @@ NuGet:
 
 ## <a id="forkJoin1"></a>forkJoin
 
+Runs all specified observable sequences in parallel and collects their last elements.
+
 ### Syntax ###
+
+```js
+Rx.Observable.forkJoin(args...);
+Rx.Observable.forkJoin(sources);
+```
 
 ### Parameters ###
 
+* sources
+
+  > _Required_ **Array** - Observable sequence to collect the last elements for.
+
+### Return Value ###
+
+An observable sequence with an array collecting the last elements of all the input sequences.
+
 ### Example ###
+
+The following example illustrates the forkJoin method by combining two observable sequences.  This produces an array with the yielded values in order.
+
+```js
+var source1 = Rx.Observable.returnValue(42);
+var source2 = Rx.Observable.returnValue(56);
+
+var obs = Rx.Observable.forkJoin(source1, source2);
+
+var sub = obs.subscribe( function (x) {
+	for (var i = 0, len = x.length; i < len; i++) {
+		console.log(x);
+	}
+});
+
+=> 42, 56
+```
+
+Alternatively, the arguments to forkJoin can be specified as an array.
+
+```js
+var source1 = Rx.Observable.returnValue(42);
+var source2 = Rx.Observable.returnValue(56);
+
+var obs = Rx.Observable.forkJoin([source1, source2]);
+```
 
 ### Dependencies ###
 
@@ -611,11 +653,47 @@ NuGet:
 
 ## <a id="fromArray"></a>fromArray
 
+Converts an array to an observable sequence, using the specified scheduler to run the enumeration loop.
+
 ### Syntax ###
+
+```js
+Rx.Observable.fromArray(source, [scheduler]);
+```
 
 ### Parameters ###
 
+* source
+
+  > _Required_ **Array** - Array to convert to an observable sequence.
+
+* scheduler
+
+  > _Optional_ **Scheduler** - An optional scheduler to run the enumeration of the input sequence on.  If not specified, defaults to Rx.Scheduler.currentThread.
+
+### Return Value ###
+
+The observable sequence whose elements are pulled from the given array.
+
 ### Example ###
+
+The following example shows the fromArray method which takes an array with three elements and converts it to an observable sequence.
+
+```js
+var obs = Rx.Observable.fromArray([1,2,3]);
+
+var sub = obs.subscribe( function (x) {
+	console.log(x);
+});
+
+=> 1, 2, 3
+```
+
+Optionally, a Scheduler can be specified, for example using the TimeoutScheduler.
+
+```js
+var obs = Rx.Observable.fromArray([1,2,3], Rx.Scheduler.timeout);
+```
 
 ### Dependencies ###
 
@@ -633,11 +711,61 @@ NuGet:
 
 ## <a id="generate"></a>generate
 
+Generates an observable sequence by running a state-driven loop producing the sequence's elements, using the optional scheduler to send out observer messages.
+
 ### Syntax ###
+
+```js
+Rx.Observable.generate(initialState, condition, iterate, resultSelector, [scheduler]);
+```
 
 ### Parameters ###
 
+* initialState
+
+  > _Required_ **Any** - Initial state.
+
+* condition
+
+  > _Required_ **Function** - Condition to terminate generation (upon returning false).
+
+* iterate
+
+  > _Required_ **Function** - Iteration step function.
+
+* resultSelector
+  
+  > _Required_ **Function** - Selector function for results produced in the sequence.
+
+* scheduler
+
+  > _Optional_ **Scheduler** - Optional scheduler on which to run the generator loop.  If not specified, defaults to Rx.Scheduler.currentThread.
+
+### Return Value ###
+
+The generated sequence.
+
 ### Example ###
+
+```js
+var obs = Rx.Observable.generate(
+	0, 				// Initial State
+	function (x) {  // Condition
+		return x < 10;
+	},
+	function (x) {	// Iterate
+		return x + 1;
+	},
+	function (x) {
+		return x;
+	});
+
+var sub = obs.subscribe( function (x) {
+	console.log(x);
+});
+
+=> 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
+```
 
 ### Dependencies ###
 
