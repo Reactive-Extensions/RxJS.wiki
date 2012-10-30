@@ -947,11 +947,81 @@ NuGet:
 
 ## <a id="ifThen"></a>ifThen
 
+If the specified condition evaluates true, select the thenSource sequence. Otherwise, select the optional elseSource sequence or an empty sequence with the specified scheduler.
+
+        /// <param name="condition">Condition evaluated to decide which sequence to return.</param>
+        /// <param name="thenSource">Sequence returned in case <paramref name="condition"/> evaluates true.</param>
+        /// <param name="elseSource">Sequence returned in case <paramref name="condition"/> evaluates false.</param>
+        /// <returns><paramref name="thenSource"/> if <paramref name="condition"/> evaluates true; <paramref name="elseSource"/> otherwise.</returns>
+
 ### Syntax ###
+
+```js
+Rx.Observable.ifThen(condition, thenSource);
+
+Rx.Observable.ifThen(condition, thenSource, elseSource);
+
+Rx.Observable.ifThen(condition, thenSource, scheduler);
+```
 
 ### Parameters ###
 
+* condition
+
+  > _Required_ **Function** - Condition evaluated to decide which sequence to return.
+
+* thenSource
+
+  > _Required_ **Observable** - Sequence returned in case the condition evaluates true.
+
+* elseSource
+
+  > _Optional_ **Observable** - Sequence returned in case the condition evaluates false.
+
+* scheduler
+
+  > _Optional_ **Scheduler** - Scheduler to generate an empty sequence on in case the condition evaluates false.
+
 ### Example ###
+
+The first example illustrates the ifThen method which will yield 42 if the current Date is divisible by 2 else an empty observable sequence.
+
+```js
+var source1 = Rx.Observable.returnValue(42);
+
+var obs = Rx.Observable.ifThen(
+	function () {
+		return new Date() % 2 === 0;
+	},
+	source1);
+```
+
+The next example specifies an else sequence which is yielded if the condition returns false.
+
+```js
+var source1 = Rx.Observable.returnValue(42);
+var source2 = Rx.Observable.returnValue(56);
+
+var obs = Rx.Observable.ifThen(
+	function () {
+		return new Date() % 2 === 0;
+	},
+	source1,
+	source2);
+```
+
+Finally, a scheduler can also be specified to parameterize the concurrency of the empty else sequence.
+
+```js
+var source1 = Rx.Observable.returnValue(42);
+
+var obs = Rx.Observable.ifThen(
+	function () {
+		return new Date() % 2 === 0;
+	},
+	source1,
+	Rx.Scheduler.timeout);
+```
 
 ### Dependencies ###
 
@@ -970,11 +1040,33 @@ NuGet:
 
 ## <a id="interval"></a>interval
 
+Returns an observable sequence that produces a value after each period, using the specified scheduler to run timers and to send out observer messages.
+
+Intervals are measured between the start of subsequent notifications, not between the end of the previous and the start of the next notification.  If the observer takes longer than the interval period to handle the message, the subsequent notification will be delivered immediately after the current one has been handled. In case you need to control the time between the end and the start of consecutive notifications, consider using the generateWithRelativeTime operator instead.
+
 ### Syntax ###
 
 ### Parameters ###
 
+* period
+
+  > _Required_ **Number** - Period for producing the values in the resulting sequence. If this value is equal to zero, the timer will recur as fast as possible.
+
+* scheduler
+
+  > _Optional_ **Scheduler** - Optional scheduler to run the timer on.
+
+### Return Value ###
+
+An observable sequence that produces a value after each period.
+
 ### Example ###
+
+The following example creates an observable sequence which yields an incrementing value each second.
+
+```js
+var obs = Rx.Observable.interval(1000 /* ms */);
+```
 
 ### Dependencies ###
 
