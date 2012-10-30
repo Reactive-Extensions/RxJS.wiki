@@ -756,7 +756,7 @@ var obs = Rx.Observable.generate(
 	function (x) {	// Iterate
 		return x + 1;
 	},
-	function (x) {
+	function (x) {  // Result Selector
 		return x;
 	});
 
@@ -783,11 +783,70 @@ NuGet:
 
 ## <a id="generateWithAbsoluteTime"></a>generateWithAbsoluteTime
 
+Generates an observable sequence by running a state-driven and temporal loop producing the sequence's elements, using the specified scheduler to run timers and to send out observer messages.
+
 ### Syntax ###
+
+```js
+Rx.Observable.generateWithAbsoluteTime(initialState, condition, iterate, resultSelector, timeSelector, [scheduler]);
+```
 
 ### Parameters ###
 
+* initialState
+
+  > _Required_ **Any** - Initial state.
+
+* condition
+
+  > _Required_ **Function** - Condition to terminate generation (upon returning false).
+
+* iterate
+
+  > _Required_ **Function** - Iteration step function.
+
+* resultSelector
+  
+  > _Required_ **Function** - Selector function for results produced in the sequence.
+
+* timeSelector
+
+  > _Required_ **Function** - Time selector function to control the speed of values being produced each iteration.
+
+* scheduler
+
+  > _Optional_ **Scheduler** - Optional scheduler on which to run the generator loop.  If not specified, defaults to Rx.Scheduler.currentThread.
+
+### Return Value ###
+
+The generated sequence.
+
 ### Example ###
+
+The following example illustrates creating an observable sequence generated using an absolute time via Date to schedule yield items at the specified time.
+
+```js
+var obs = Rx.Observable.generate(
+	0, 				// Initial State
+	function (x) {  // Condition
+		return x < 10;
+	},
+	function (x) {	// Iterate
+		return x + 1;
+	},
+	function (x) {	// Result Selector
+		return x;
+	},
+	function (x) {	// Time selector
+		return new Date(new Date() + (x * 1000));
+	});
+
+var sub = obs.subscribe( function (x) {
+	console.log(x);
+});
+
+=> 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
+```
 
 ### Dependencies ###
 
@@ -806,11 +865,70 @@ NuGet:
 
 ## <a id="generateWithRelativeTime"></a>generateWithRelativeTime
 
+Generates an observable sequence by running a state-driven and temporal loop producing the sequence's elements, using the specified scheduler to run timers and to send out observer messages.
+
 ### Syntax ###
+
+```js
+Rx.Observable.generateWithRelativeTime(initialState, condition, iterate, resultSelector, timeSelector, [scheduler]);
+```
 
 ### Parameters ###
 
+* initialState
+
+  > _Required_ **Any** - Initial state.
+
+* condition
+
+  > _Required_ **Function** - Condition to terminate generation (upon returning false).
+
+* iterate
+
+  > _Required_ **Function** - Iteration step function.
+
+* resultSelector
+  
+  > _Required_ **Function** - Selector function for results produced in the sequence.
+
+* timeSelector
+
+  > _Required_ **Function** - Time selector function to control the speed of values being produced each iteration.
+
+* scheduler
+
+  > _Optional_ **Scheduler** - Optional scheduler on which to run the generator loop.  If not specified, defaults to Rx.Scheduler.currentThread.
+
+### Return Value ###
+
+The generated sequence.
+
 ### Example ###
+
+The following example illustrates creating an observable sequence generated using a relative time to schedule yield items at the specified time.
+
+```js
+var obs = Rx.Observable.generate(
+	0, 				// Initial State
+	function (x) {  // Condition
+		return x < 10;
+	},
+	function (x) {	// Iterate
+		return x + 1;
+	},
+	function (x) {	// Result Selector
+		return x;
+	},
+	function (x) {	// Time selector
+		return x * 1000 /* ms */; 
+	});
+
+var sub = obs.subscribe( function (x) {
+	console.log(x);
+});
+
+=> 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
+```
 
 ### Dependencies ###
 
