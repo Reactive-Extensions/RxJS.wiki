@@ -2063,7 +2063,8 @@ obs.count([predicate])
 ### Parameters ###
 
 * predicate
-> _Optional_ **Function** - An optional function to test each element for a condition.
+
+  > _Optional_ **Function** - An optional function to test each element for a condition.
 
 ### Return Value ###
 
@@ -2083,7 +2084,7 @@ obs.subscribe( function (x) {
 });
 ```
 
-The next example demonstrates when the predicate funciton is supplied to determine how many in the observable sequence are greater than 5.
+The next example demonstrates when the predicate function is supplied to determine how many in the observable sequence are greater than 5.
 
 ```js
 var obs = Rx.Observable
@@ -2114,11 +2115,35 @@ NuGet:
 
 ## <a id="defaultIfEmpty"></a>defaultIfEmpty
 
+Returns the elements of the specified sequence or the type parameter's default value in a singleton sequence if the sequence is empty.
+
 ### Syntax ###
+
+```js
+obs.defaultIfEmpty([defaultValue]);
+```
 
 ### Parameters ###
 
+* defaultValue
+
+  > _Optional_ **Any** - The value to return if the sequence is empty, and if not supplied the value is null.
+
+### Return Value ###
+
+An observable sequence that contains the default value for the TSource type if the source is empty; otherwise, the elements of the source itself.
+
 ### Example ###
+
+```js
+var obs = Rx.Observable.empty();
+
+var subscription = obs.defaultIfEmpty(42)
+	.subscribe(function (x) {
+		console.log(x);
+	});
+=> 42
+```
 
 ### Dependencies ###
 
@@ -2189,11 +2214,75 @@ NuGet:
 
 ## <a id="distinct"></a>distinct
 
+Returns an observable sequence that contains only distinct elements according to the optional keySelector and the optional key serializer.
+
+Usage of this operator should be considered carefully due to the maintenance of an internal lookup structure which can grow large.
+
 ### Syntax ###
+
+```js
+obs.distinct([keySelector], [keySerializer]);
+```
 
 ### Parameters ###
 
+* keySelector
+
+  > _Optional_ **Function** - A function to compute the comparison key for each element.
+
+* keySerializer
+
+  > _Optional_ **Function** - Function to serialize the key.
+
+### Return Value
+
+An observable sequence only containing the distinct elements, based on a computed key value, from the source sequence.
+
 ### Example ###
+
+The first example shows using distinct without any parameters which then yields the distinct values.
+
+```js
+var obs = Rx.Observable.fromArray([1,2,3,3,2,1]);
+
+obs.distinct.subscribe(function (x) {
+	console.log(x);
+});
+
+=> 1, 2, 3
+```
+
+The next example uses the keySelector function to find the distinct values.
+
+```js
+var array = [{key: 1}, {key: 2}, {key: 1}, {key: 2}];
+var obs = Rx.Observable.fromArray(array);
+
+var subscription = obs.distinct(function (x) { return x.key; })
+	.subscribe(function (x) {
+		console.log(x);
+	});
+
+=> 
+{ key: 1}
+{ key: 2}
+```
+
+The last example uses the custom key serializer to determine equality.
+
+```js
+var array = [{key: 1}, {key: 2}, {key: 1}, {key: 2}];
+var obs = Rx.Observable.fromArray(array);
+
+var subscription = obs.distinct(null, function (x) { return x.key.toString(); })
+	.subscribe(function (x) {
+		console.log(x);
+	});
+
+=> 
+{ key: 1}
+{ key: 2}
+```
 
 ### Dependencies ###
 
