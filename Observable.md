@@ -949,11 +949,6 @@ NuGet:
 
 If the specified condition evaluates true, select the thenSource sequence. Otherwise, select the optional elseSource sequence or an empty sequence with the specified scheduler.
 
-        /// <param name="condition">Condition evaluated to decide which sequence to return.</param>
-        /// <param name="thenSource">Sequence returned in case <paramref name="condition"/> evaluates true.</param>
-        /// <param name="elseSource">Sequence returned in case <paramref name="condition"/> evaluates false.</param>
-        /// <returns><paramref name="thenSource"/> if <paramref name="condition"/> evaluates true; <paramref name="elseSource"/> otherwise.</returns>
-
 ### Syntax ###
 
 ```js
@@ -2623,11 +2618,39 @@ NuGet:
 
 ## <a id="empty"></a>empty
 
+Returns an empty observable sequence, using the specified scheduler to send out the single OnCompleted message.
+
 ### Syntax ###
+
+```js
+Rx.Observable.empty([scheduler]);
+```
 
 ### Parameters ###
 
+* scheduler
+
+  > _Optional_ **Scheduler** - Scheduler to send the termination call on.
+
+### Return Value ###
+
+An observable sequence with no elements.
+
 ### Example ###
+
+The follow example illustrates an empty observable collection.
+
+```js
+var obs = Rx.Observable.empty();
+
+var subscription = obs.subscribe(
+	function (x) { console.log('Next'); },
+	function (e) { console.log('Error'); },
+	function () { console.log('Done'); }
+);
+
+=> Done
+```
 
 ### Dependencies ###
 
