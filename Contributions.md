@@ -19,6 +19,6 @@ You will need to submit a [Contributor License Agreement](http://go.microsoft.co
 
 Make sure to configure git with a username and email address to use for your commits. Your username should be your GitHub username, so that people will be able to relate your commits to you. From a command prompt, run the following commands:
 
-	git config user.name YourCodePlexUserName 
+	git config user.name YourGitHubUserName 
 
 	git config user.email YourAlias@YourDomain 
