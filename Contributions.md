@@ -15,7 +15,7 @@ If you would like to contribute, consider these options:
 
 Before submitting a feature or substantial code contribution please [discuss](https://github.com/Reactive-Extensions/RxJS/issues) it with the team and ensure it follows the product roadmap. Note that all code submissions will be rigorously reviewed and tested by the Rx Team, and only those that meet an extremely high bar for both quality and design/roadmap appropriateness will be merged into the source.
 
-You will need to submit a [Contributor License Agreement](http://go.microsoft.com/fwlink/?LinkID=293426&clcid=0x409) form before submitting your pull request. This needs to only be done once for any Microsoft Open Technologies OSS project. Download the Contributor License Agreement (CLA). Please fill in, sign, scan and email it to [msopentech-cla at microsoft .com](mailto:msopentech-cla@microsoft.com)  (please prefix the email subject with RX– ).
+You will need to sign a [Contributor License Agreement](https://cla.msopentech.com/) before submitting your pull request. To complete the Contributor License Agreement (CLA), you will need to submit a request via the form and then electronically sign the Contributor License Agreement when you receive the email containing the link to the document. This needs to only be done once for any Microsoft Open Technologies OSS project.
 
 Make sure to configure git with a username and email address to use for your commits. Your username should be your GitHub username, so that people will be able to relate your commits to you. From a command prompt, run the following commands:
 
