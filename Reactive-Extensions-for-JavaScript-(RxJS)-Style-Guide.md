@@ -9,9 +9,9 @@ For documentation, we are looking for the following:
 - Tutorials
 
 For coding, we have strict standards that must be adhere to when working on RxJS.  In order for us to accept pull requests, they must abide by the following:
-- [Coding Standard](#CodingStandard)
-- [Tests](#Tests)
-- [Documentation](#Documentation)
+- [Coding Standard](#coding-standard)
+- [Tests](#tests)
+- [Documentation](#documentation)
 
 # Coding Standard
 
