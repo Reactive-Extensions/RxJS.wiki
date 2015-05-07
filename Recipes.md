@@ -23,7 +23,7 @@ Rx.Observable.create(o => {
       });
   }).subscribe();
   
-  /*
+/*
 subscribing
 delay retry by 1 second(s)
 subscribing
